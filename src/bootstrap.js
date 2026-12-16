@@ -3,6 +3,7 @@ const { db } = require("./db");
 
 // Creates the single main admin (owner) from .env the first time the site starts.
 module.exports = function bootstrap() {
+  require("./seed-claude")();
   const owner = db.prepare("SELECT id FROM admins WHERE is_owner=1").get();
   if (owner) return;
   const email = (process.env.OWNER_EMAIL || "").trim().toLowerCase();
