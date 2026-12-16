@@ -182,7 +182,7 @@ function seed() {
     ];
     courses.forEach((c, i) => {
       K.run({ slug: slug(c[0]), title: c[0], short: c[1], cat: ids[c[2]].id, sub: ids[c[2]].subs[c[3]], min: c[4],
-        price: c[5] * 100, old: c[6] * 100, g1: c[7], g2: c[8], summary: c[9], description: c[10], featured: i === 5 ? 1 : 0, pos: i });
+        price: 19900, old: c[6] * 100, g1: c[7], g2: c[8], summary: c[9], description: c[10], featured: i === 5 ? 1 : 0, pos: i });
     });
     db.prepare("INSERT INTO roles(name,permissions) VALUES(?,?)").run("Content Manager", JSON.stringify(["courses", "categories", "languages"]));
     db.prepare("INSERT INTO roles(name,permissions) VALUES(?,?)").run("Support Agent", JSON.stringify(["tickets", "customers", "orders"]));

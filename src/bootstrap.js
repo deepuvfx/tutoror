@@ -4,6 +4,9 @@ const { db } = require("./db");
 // Creates the single main admin (owner) from .env the first time the site starts.
 module.exports = function bootstrap() {
   require("./seed-claude")();
+  // One-time: set every tutorial to ₹199 (Dec 2026 pricing).
+  const { getSettings, setSetting } = require("./db");
+  if (!getSettings().price_199_v1) { db.prepare("UPDATE courses SET price_paise=19900").run(); setSetting("price_199_v1", "1"); }
   const owner = db.prepare("SELECT id FROM admins WHERE is_owner=1").get();
   if (owner) return;
   const email = (process.env.OWNER_EMAIL || "").trim().toLowerCase();

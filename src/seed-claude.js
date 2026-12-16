@@ -90,7 +90,7 @@ module.exports = function seedClaude() {
       if (db.prepare("SELECT 1 FROM courses WHERE slug=?").get(cs)) return;
       const minutes = lessons.reduce((a, l) => a + l[1], 0);
       const id = db.prepare(`INSERT INTO courses(slug,title,short_title,summary,description,category_id,subcategory_id,price_paise,compare_price_paise,duration_min,grad1,grad2,published,featured,position)
-        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1,?,?)`).run(cs, title, short, summary, description, claude.id, subId[sub], price * 100, old * 100, minutes, g1, g2, i === 0 ? 1 : 0, i * 2).lastInsertRowid;
+        VALUES(?,?,?,?,?,?,?,?,?,?,?,?,1,?,?)`).run(cs, title, short, summary, description, claude.id, subId[sub], 19900, old * 100, minutes, g1, g2, i === 0 ? 1 : 0, i * 2).lastInsertRowid;
       lessons.forEach(([lt, lm], k) => db.prepare("INSERT INTO lessons(course_id,position,title,duration_min,is_preview) VALUES(?,?,?,?,?)").run(id, k, lt, lm, 0));
     });
     // Lesson outlines for the two original Claude tutorials, if they have none yet.
