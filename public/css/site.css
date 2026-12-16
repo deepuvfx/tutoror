@@ -229,3 +229,4 @@ footer.f a:hover{color:#fff}
   .burger{width:40px;height:40px}
 }
 @media (max-width:600px){.lang:before{display:none}.lang select{padding-left:10px}}
+.screen .tt + .play{position:absolute;top:16px;right:16px;width:56px;height:56px}.screen .tt + .play:after{border-left-width:17px;border-top-width:10px;border-bottom-width:10px}
