@@ -1,0 +1,15 @@
+<%- include('../partials/head') %>
+<div class="wrap center"><div class="box">
+  <span class="mark" style="width:54px;height:54px;font-size:20px;border-radius:14px;margin:0 auto 20px">▶</span>
+  <h1>Sign in to <%= site.site_name %></h1><p>Use your Gmail account to buy tutorials and watch everything you own.</p>
+  <a class="gbtn" style="width:100%;justify-content:center;padding:14px;font-size:15px" href="/auth/google?next=<%= encodeURIComponent(next) %>"><%- include('../partials/gicon') %>Continue with Google</a>
+  <% if (devLogin) { %>
+    <form method="post" action="/auth/dev" style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px;text-align:left">
+      <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="next" value="<%= next %>">
+      <label class="field"><span>Test sign-in (test mode only)</span><input class="input" name="email" type="email" placeholder="test@gmail.com"></label>
+      <button class="btn ghost block">Sign in as test user</button>
+    </form>
+  <% } %>
+  <p style="font-size:12.5px;margin:20px 0 0">By signing in you agree to our <a class="link" href="/terms">Terms</a> and <a class="link" href="/privacy">Privacy Policy</a>.</p>
+</div></div>
+<%- include('../partials/foot') %>

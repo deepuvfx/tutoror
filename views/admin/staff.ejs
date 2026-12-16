@@ -1,0 +1,23 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>Admin users</h1><p>Only you, the main admin, can add admin users and choose their role.</p></div><a class="btn ghost" href="/admin/roles">Manage roles →</a></div>
+<div class="cols2" style="grid-template-columns:1.6fr 1fr;align-items:start"><div>
+<% rows.forEach(a => { %><div class="panel">
+  <% if (a.is_owner) { %><h2><%= a.name || a.email %> <span class="badge ok">Main admin</span></h2><p class="help"><%= a.email %> · full access · last sign-in <%= (a.last_login || 'never').slice(0,16) %></p>
+  <% } else { %><form method="post" action="/admin/staff/<%= a.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="inline" style="justify-content:space-between;margin-bottom:12px"><b><%= a.email %></b><span class="help" style="margin:0">Last sign-in <%= (a.last_login || 'never').slice(0,16) %></span></div>
+    <div class="cols3" style="gap:12px"><label class="field"><span>Name</span><input class="input" name="name" value="<%= a.name || '' %>"></label>
+    <label class="field"><span>Role</span><select class="input" name="role_id"><option value="">No role (no access)</option><% roles.forEach(r => { %><option value="<%= r.id %>" <%= a.role_id === r.id ? 'selected' : '' %>><%= r.name %></option><% }) %></select></label>
+    <label class="field"><span>New password</span><input class="input" type="password" name="password" placeholder="leave empty to keep" autocomplete="new-password"></label></div>
+    <div class="inline" style="justify-content:space-between"><label class="check" style="margin:0"><input type="checkbox" name="active" <%= a.active ? 'checked' : '' %>> Can sign in</label>
+    <span class="row-actions"><button class="btn sm">Save</button><button class="btn danger sm" formaction="/admin/staff/<%= a.id %>/delete">Delete</button></span></div>
+  </form><% } %></div><% }) %>
+<div class="panel"><h2>Recent admin activity</h2><% activity.forEach(l => { %><div class="vid"><span><%= l.action %></span><span class="help" style="margin:0;white-space:nowrap"><%= l.email || '' %> · <%= l.created_at.slice(0,16) %></span></div><% }) %><% if (!activity.length) { %><p class="help">Nothing yet.</p><% } %></div>
+</div>
+<div class="panel"><h2>Add admin user</h2><form method="post" action="/admin/staff"><input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label class="field"><span>Email</span><input class="input" type="email" name="email" required></label>
+  <label class="field"><span>Name</span><input class="input" name="name"></label>
+  <label class="field"><span>Role</span><select class="input" name="role_id" required><option value="">Choose…</option><% roles.forEach(r => { %><option value="<%= r.id %>"><%= r.name %></option><% }) %></select></label>
+  <label class="field"><span>Temporary password (10+ characters)</span><input class="input" type="text" name="password" required minlength="10" autocomplete="off"></label>
+  <button class="btn block">Create admin user</button></form></div>
+</div>
+<%- include('_foot') %>

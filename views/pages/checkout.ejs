@@ -1,0 +1,11 @@
+<%- include('../partials/head') %>
+<div class="wrap center"><div class="box" id="checkout" data-key="<%= keyId || '' %>" data-order="<%= orderId || '' %>" data-pid="<%= pid %>" data-amount="<%= course.price_paise %>" data-name="<%= site.site_name %>" data-desc="<%= course.title %>" data-email="<%= user.email %>" data-uname="<%= user.name || '' %>" data-csrf="<%= csrf %>" data-test="<%= test ? '1' : '' %>">
+  <h1>Complete your purchase</h1>
+  <p><%= course.title %><br><b style="font-size:28px;color:#fff"><%= inr(course.price_paise) %></b></p>
+  <% if (test) { %><div class="flash error" style="text-align:left">Test mode: Razorpay keys aren't set, so this button simulates a successful payment. It only works while test mode is on.</div><% } %>
+  <button class="btn block" id="pay"><%= test ? 'Simulate payment' : 'Pay securely with Razorpay' %></button>
+  <p id="msg" style="margin:16px 0 0;font-size:14px"></p>
+  <a class="link" href="/courses/<%= course.slug %>" style="font-size:14px">Cancel</a>
+</div></div>
+<% if (!test) { %><script src="https://checkout.razorpay.com/v1/checkout.js"></script><% } %>
+<%- include('../partials/foot', { scripts: ['/js/checkout.js'] }) %>

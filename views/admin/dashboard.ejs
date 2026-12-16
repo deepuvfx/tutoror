@@ -1,0 +1,18 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>Dashboard</h1><p>Welcome back, <%= admin.name || admin.email %>.</p></div><% if (can('courses')) { %><a class="btn" href="/admin/courses/new">+ New course</a><% } %></div>
+<div class="kpis">
+  <div class="kpi"><span>Total revenue</span><b><%= inr(stats.revenue) %></b></div>
+  <div class="kpi"><span>Last 30 days</span><b><%= inr(stats.revenue30) %></b></div>
+  <div class="kpi"><span>Paid orders</span><b><%= stats.orders %></b></div>
+  <div class="kpi"><span>Customers</span><b><%= stats.customers %></b></div>
+</div>
+<% if (noVideo.length && can('courses')) { %><div class="panel" style="border-color:#5b4310"><h2>⚠ <%= noVideo.length %> published course<%= noVideo.length > 1 ? 's have' : ' has' %> no videos yet</h2><p class="help" style="margin-bottom:10px">Buyers will see “Lessons coming soon” until you add lessons and videos.</p>
+<div class="row-actions"><% noVideo.forEach(c => { %><a class="btn ghost sm" href="/admin/courses/<%= c.id %>/lessons"><%= c.title %></a><% }) %></div></div><% } %>
+<div class="cols2">
+  <div class="panel"><h2>Recent purchases</h2>
+    <% if (recent.length) { %><table class="t"><tbody><% recent.forEach(p => { %><tr><td><%= p.email %><div class="help" style="margin:2px 0 0"><%= p.title %></div></td><td style="text-align:right"><%= p.amount_paise ? inr(p.amount_paise) : p.provider %><div class="help" style="margin:2px 0 0"><%= (p.paid_at||'').slice(0,10) %></div></td></tr><% }) %></tbody></table>
+    <% } else { %><p class="help">No purchases yet.</p><% } %></div>
+  <div class="panel"><h2>Courses by sales</h2><table class="t"><tbody><% top.forEach(c => { %><tr><td><%= c.title %></td><td style="text-align:right"><%= c.n %> sold<div class="help" style="margin:2px 0 0"><%= inr(c.rev) %></div></td></tr><% }) %></tbody></table>
+  <p class="help"><%= stats.published %> of <%= stats.courses %> courses published.</p></div>
+</div>
+<%- include('_foot') %>

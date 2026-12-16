@@ -1,0 +1,8 @@
+<div class="side">
+  <div class="u"><span class="av"><% if (user.avatar) { %><img src="<%= user.avatar %>" alt="" referrerpolicy="no-referrer"><% } else { %><%= (user.name||user.email)[0].toUpperCase() %><% } %></span><div style="min-width:0"><b><%= user.name || 'You' %></b><small><%= user.email %></small></div></div>
+  <a href="/dashboard" class="<%= tab === 'library' ? 'a' : '' %>">📚 My Tutorials</a>
+  <a href="/dashboard/purchases" class="<%= tab === 'purchases' ? 'a' : '' %>">🧾 Purchases</a>
+  <a href="/courses">🔎 Browse courses</a>
+  <a href="/support">💬 Support</a>
+  <form method="post" action="/auth/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button>↩ Sign out</button></form>
+</div>

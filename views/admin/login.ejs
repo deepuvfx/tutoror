@@ -1,0 +1,10 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Admin sign in · <%= site.site_name %></title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/site.css"><meta name="robots" content="noindex"></head>
+<body><div class="wrap center"><div class="box" style="text-align:left">
+<a class="logo" href="/" style="margin-bottom:24px"><span class="mark">▶</span><span><%= site.site_name %></span></a>
+<h1 style="font-size:26px">Admin panel</h1><p style="margin-bottom:20px">Sign in with your admin email and password.</p>
+<% if (noOwner) { %><div class="flash error">No main admin exists yet. Add OWNER_EMAIL and OWNER_PASSWORD to the .env file and restart the site.</div><% } %>
+<% if (error) { %><div class="flash error"><%= error %></div><% } %>
+<form method="post" action="/admin/login"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label class="field"><span>Email</span><input class="input" type="email" name="email" value="<%= email %>" required autofocus></label>
+<label class="field"><span>Password</span><input class="input" type="password" name="password" required></label>
+<button class="btn block">Sign in</button></form></div></div></body></html>

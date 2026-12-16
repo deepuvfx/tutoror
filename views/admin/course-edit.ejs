@@ -1,0 +1,47 @@
+<%- include('_head') %>
+<div class="ah"><div><h1><%= c.id ? 'Edit course' : 'New course' %></h1><% if (c.id) { %><p><a class="link" href="/courses/<%= c.slug %>" target="_blank">View on site ↗</a></p><% } %></div>
+<% if (c.id) { %><div class="row-actions"><a class="btn" href="/admin/courses/<%= c.id %>/lessons">Lessons & videos →</a></div><% } %></div>
+<form method="post" action="<%= c.id ? '/admin/courses/' + c.id : '/admin/courses' %>?_csrf=<%= csrf %>" enctype="multipart/form-data">
+<div class="cols2" style="grid-template-columns:1.5fr 1fr">
+<div>
+  <div class="panel"><h2>Details (English)</h2>
+    <label class="field"><span>Title *</span><input class="input" name="title" required value="<%= c.title || '' %>"></label>
+    <label class="field"><span>Short title on thumbnail</span><input class="input" name="short_title" maxlength="60" value="<%= c.short_title || '' %>"><div class="help">Shown in big letters on the course card when no thumbnail image is uploaded.</div></label>
+    <label class="field"><span>Summary</span><textarea class="input" name="summary" style="min-height:80px" maxlength="400"><%= c.summary || '' %></textarea></label>
+    <label class="field"><span>Description</span><textarea class="input" name="description" style="min-height:180px"><%= c.description || '' %></textarea><div class="help">Leave an empty line between paragraphs.</div></label>
+    <label class="field"><span>URL</span><input class="input" name="slug" value="<%= c.slug || '' %>" placeholder="created from the title"><div class="help">/courses/<b><%= c.slug || 'your-course-title' %></b></div></label>
+  </div>
+  <div class="panel"><h2>Translations</h2><p class="help" style="margin:-6px 0 14px">Optional. When a learner picks a language, these replace the English title and text.</p>
+    <% langs.filter(l => l.code !== 'en').forEach(l => { const t = translations[l.code] || {}; %>
+    <details class="tr" <%= t.title ? 'open' : '' %>><summary><%= l.name %><%= t.title ? ' ✓' : '' %></summary><div style="margin-top:14px">
+      <label class="field"><span>Title</span><input class="input" name="tr_<%= l.code %>_title" value="<%= t.title || '' %>"></label>
+      <label class="field"><span>Summary</span><textarea class="input" name="tr_<%= l.code %>_summary" style="min-height:70px"><%= t.summary || '' %></textarea></label>
+      <label class="field"><span>Description</span><textarea class="input" name="tr_<%= l.code %>_description" style="min-height:110px"><%= t.description || '' %></textarea></label>
+    </div></details><% }) %>
+  </div>
+</div>
+<div>
+  <div class="panel"><h2>Publishing</h2>
+    <label class="check"><input type="checkbox" name="published" <%= c.published ? 'checked' : '' %>> Published (visible in the store)</label>
+    <label class="check"><input type="checkbox" name="featured" <%= c.featured ? 'checked' : '' %>> Featured on the home page</label>
+    <label class="field"><span>Sort order</span><input class="input" type="number" name="position" value="<%= c.position || 0 %>"><div class="help">Lower numbers appear first.</div></label>
+    <button class="btn block">Save course</button>
+  </div>
+  <div class="panel"><h2>Category</h2>
+    <label class="field"><span>Main category *</span><select class="input" name="category_id" data-main-cat required><option value="">Choose…</option><% cats.forEach(m => { %><option value="<%= m.id %>" <%= c.category_id === m.id ? 'selected' : '' %>><%= m.name %></option><% }) %></select></label>
+    <label class="field"><span>Sub-category</span><select class="input" name="subcategory_id" data-sub-cat><option value="">None</option><% cats.forEach(m => m.subs.forEach(s => { %><option value="<%= s.id %>" data-parent="<%= m.id %>" <%= c.subcategory_id === s.id ? 'selected' : '' %>><%= s.name %></option><% })) %></select></label>
+  </div>
+  <div class="panel"><h2>Price</h2>
+    <div class="cols2" style="gap:12px"><label class="field"><span>Price (₹)</span><input class="input" name="price" inputmode="decimal" value="<%= c.price_paise != null ? c.price_paise / 100 : '' %>" placeholder="0 = free"></label>
+    <label class="field"><span>Original price (₹)</span><input class="input" name="compare_price" inputmode="decimal" value="<%= c.compare_price_paise ? c.compare_price_paise / 100 : '' %>" placeholder="optional"></label></div>
+    <label class="field"><span>Total length (minutes)</span><input class="input" type="number" name="duration_min" value="<%= c.duration_min || '' %>"></label>
+  </div>
+  <div class="panel"><h2>Thumbnail</h2>
+    <div class="thumbprev" id="gradprev" style="background:linear-gradient(135deg,<%= c.grad1 %>,<%= c.grad2 %>);margin-bottom:14px"><% if (c.thumb_image) { %><img src="<%= c.thumb_image %>" style="width:100%;height:100%;object-fit:cover"><% } %></div>
+    <label class="field"><span>Upload image (16:9, JPG/PNG/WebP, max 5 MB)</span><input class="input" type="file" name="thumb" accept="image/png,image/jpeg,image/webp"></label>
+    <% if (c.thumb_image) { %><label class="check"><input type="checkbox" name="remove_thumb"> Remove image and use colours</label><% } %>
+    <div class="inline"><span class="help" style="margin:0">Card colours</span><input class="input" type="color" name="grad1" value="<%= c.grad1 %>" data-grad><input class="input" type="color" name="grad2" value="<%= c.grad2 %>" data-grad></div>
+  </div>
+</div></div></form>
+<% if (c.id) { %><form method="post" action="/admin/courses/<%= c.id %>/delete" data-confirm="Delete this course and all its lessons and videos? This can't be undone."><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger sm">Delete course</button></form><% } %>
+<%- include('_foot') %>

@@ -1,0 +1,15 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>Languages</h1><p>Languages you can add videos and translations in. Inactive languages are hidden from learners.</p></div></div>
+<div class="cols2" style="grid-template-columns:1.6fr 1fr;align-items:start">
+<div class="panel" style="overflow-x:auto"><table class="t"><thead><tr><th>Code</th><th>Name</th><th>Native name</th><th>Order</th><th>Active</th><th>Videos</th><th></th></tr></thead><tbody>
+<% rows.forEach(l => { const f = 'lf' + l.id; %><tr>
+<td><b><%= l.code %></b></td><td><input form="<%= f %>" class="input" name="name" value="<%= l.name %>" style="padding:8px 10px"></td><td><input form="<%= f %>" class="input" name="native_name" value="<%= l.native_name || '' %>" style="padding:8px 10px"></td>
+<td><input form="<%= f %>" class="input" type="number" name="position" value="<%= l.position %>" style="width:70px;padding:8px"></td><td><input form="<%= f %>" type="checkbox" name="active" <%= l.active ? 'checked' : '' %> style="width:17px;height:17px;accent-color:#8b5cf6"></td><td><%= l.videos %></td>
+<td><form id="<%= f %>" method="post" action="/admin/languages/<%= l.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn ghost sm">Save</button></form></td></tr><% }) %>
+</tbody></table></div>
+<div class="panel"><h2>Add language</h2><form method="post" action="/admin/languages"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label class="field"><span>Code</span><input class="input" name="code" required placeholder="te" maxlength="6"><div class="help">Two-letter code, e.g. te (Telugu), kn (Kannada), bn (Bengali).</div></label>
+<label class="field"><span>Name</span><input class="input" name="name" required placeholder="Telugu"></label>
+<label class="field"><span>Native name</span><input class="input" name="native_name" placeholder="తెలుగు"></label>
+<button class="btn block">Add language</button></form></div></div>
+<%- include('_foot') %>

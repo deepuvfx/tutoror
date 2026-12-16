@@ -1,0 +1,14 @@
+<footer class="f"><div class="wrap">
+  <div style="max-width:340px"><a class="logo" href="/" style="margin-bottom:14px"><span class="mark">▶</span><span><%= site.site_name %></span></a>
+    <p><%= site.tagline %></p>
+    <% if (site.support_email) { %><p><a href="mailto:<%= site.support_email %>"><%= site.support_email %></a></p><% } %>
+    <p>© <%= new Date().getFullYear() %> <%= site.site_name %>. All rights reserved.</p></div>
+  <div class="cols">
+    <div><h6>Explore</h6><p><a href="/">Home</a></p><p><a href="/courses">Courses</a></p><p><a href="/dashboard">My Tutorials</a></p></div>
+    <div><h6>Company</h6><p><a href="/about">About</a></p><p><a href="/support">Support</a></p><p><a href="/support#contact">Contact</a></p></div>
+    <div><h6>Legal</h6><p><a href="/terms">Terms</a></p><p><a href="/privacy">Privacy</a></p><p><a href="/refunds">Refunds</a></p></div>
+  </div>
+</div></footer>
+<script src="/js/site.js"></script>
+<% if (locals.scripts) { scripts.forEach(s => { %><script src="<%= s %>"></script><% }) } %>
+</body></html>

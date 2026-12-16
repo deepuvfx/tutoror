@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title %> · Admin · <%= site.site_name %></title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/admin.css"><meta name="robots" content="noindex"></head>
+<body class="adm">
+<aside class="aside">
+  <a class="logo" href="/admin" style="padding:0;margin-bottom:4px"><span class="mark">▶</span><span><%= site.site_name %></span></a>
+  <div class="tagx">Admin panel</div>
+  <% const nav = (href, label, extra) => `<a href="${href}" class="${(href === '/admin' ? (path === '/admin' || path === '/admin/') : path.startsWith(href)) ? 'a' : ''}">${label}${extra || ''}</a>`; %>
+  <%- nav('/admin', '📊 Dashboard') %>
+  <h6>Content</h6>
+  <% if (can('courses')) { %><%- nav('/admin/courses', '🎬 Courses') %><% } %>
+  <% if (can('categories')) { %><%- nav('/admin/categories', '🗂 Categories') %><% } %>
+  <% if (can('languages')) { %><%- nav('/admin/languages', '🌐 Languages') %><% } %>
+  <h6>Business</h6>
+  <% if (can('orders')) { %><%- nav('/admin/orders', '🧾 Orders') %><% } %>
+  <% if (can('customers')) { %><%- nav('/admin/customers', '👥 Customers') %><% } %>
+  <% if (can('tickets')) { %><%- nav('/admin/tickets', '💬 Support', openTickets ? `<span class="cnt">${openTickets}</span>` : '') %><% } %>
+  <% if (can('settings') || admin.is_owner) { %><h6>Manage</h6><% } %>
+  <% if (can('settings')) { %><%- nav('/admin/settings', '⚙️ Settings & pages') %><% } %>
+  <% if (admin.is_owner) { %><%- nav('/admin/staff', '🛡 Admin users') %><%- nav('/admin/roles', '🔑 Roles') %><% } %>
+  <div class="me"><b><%= admin.name || admin.email %></b><%= admin.is_owner ? 'Main admin' : (admin.role_name || 'No role') %>
+    <div style="margin-top:10px;display:flex;gap:12px"><a href="/admin/account" style="padding:0;display:inline">My account</a><a href="/" target="_blank" style="padding:0;display:inline">View site ↗</a></div>
+    <form method="post" action="/admin/logout" style="margin-top:8px"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn ghost sm" style="width:100%">Sign out</button></form></div>
+</aside>
+<main class="amain">
+<% if (locals.flash) { %><div class="flash <%= flash.type %>" style="margin-top:0"><%= flash.text %></div><% } %>

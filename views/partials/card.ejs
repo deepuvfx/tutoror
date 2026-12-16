@@ -1,0 +1,18 @@
+<a class="card" href="/courses/<%= c.slug %>">
+  <%- include('thumb', { c, owned }) %>
+  <div class="cb">
+    <div class="crumb"><%= c.cat_name || 'Tutorial' %><% if (c.sub_name) { %><em>›</em><%= c.sub_name %><% } %></div>
+    <h4><%= c.title %></h4>
+    <div class="meta">
+      <% if (c.lesson_count) { %><span><%= c.lesson_count %> lesson<%= c.lesson_count > 1 ? 's' : '' %></span><% } %>
+      <% if (c.langs && c.langs.length) { %><span>🌐 <%= c.langs.length === 1 ? c.langs[0].name : c.langs.length + ' languages' %></span><% } %>
+      <span>∞ Lifetime access</span>
+    </div>
+    <div class="pr">
+      <% if (owned) { %><div><b style="font-size:15px;color:#a7f3d0">In your library</b></div><span class="buy go">Watch</span>
+      <% } else { %>
+      <div><b><%= c.price_paise ? inr(c.price_paise) : 'Free' %></b><% if (c.compare_price_paise && c.compare_price_paise > c.price_paise) { %><s><%= inr(c.compare_price_paise) %></s><% } %></div>
+      <span class="buy">Buy now</span><% } %>
+    </div>
+  </div>
+</a>

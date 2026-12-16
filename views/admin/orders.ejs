@@ -1,0 +1,12 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>Orders</h1><p><%= rows.length %> shown<%= status === 'paid' || !status ? ' · ' + inr(total) + ' paid' : '' %></p></div>
+<form method="get" class="inline"><input class="input" name="q" value="<%= q %>" placeholder="Email, course or payment ID"><input type="hidden" name="status" value="<%= status %>"><button class="btn ghost sm">Search</button></form></div>
+<div class="tabsx"><% [['', 'All'], ['paid','Paid'], ['created','Started (unpaid)'], ['failed','Failed'], ['duplicate','Duplicate'], ['refunded','Refunded']].forEach(([k, l]) => { %><a href="/admin/orders?status=<%= k %>" class="<%= status === k ? 'a' : '' %>"><%= l %></a><% }) %></div>
+<div class="panel" style="padding:8px 14px;overflow-x:auto"><table class="t"><thead><tr><th>#</th><th>Date</th><th>Customer</th><th>Course</th><th>Amount</th><th>Method</th><th>Payment ID</th><th>Status</th><th></th></tr></thead><tbody>
+<% rows.forEach(p => { const st = { paid: 'ok', created: '', failed: 'bad', duplicate: 'warn', refunded: 'warn', revoked: 'bad' }[p.status]; %><tr>
+<td><%= p.id %></td><td style="white-space:nowrap"><%= (p.paid_at || p.created_at).slice(0,16) %></td>
+<td><a class="link" href="/admin/customers/<%= p.user_id %>"><%= p.email %></a></td><td><%= p.title %></td><td><%= inr(p.amount_paise) %></td><td><%= p.provider %></td>
+<td style="font-size:12px;color:var(--dim)"><%= p.razorpay_payment_id || '—' %></td><td><span class="badge <%= st %>"><%= p.status === 'created' ? 'unpaid' : p.status %></span><% if (p.note) { %><div class="help"><%= p.note %></div><% } %></td>
+<td><% if (['paid','duplicate'].includes(p.status) && p.amount_paise) { %><form method="post" action="/admin/orders/<%= p.id %>/refunded" data-confirm="Mark order #<%= p.id %> as refunded? The customer loses access to this course. You still need to issue the refund in Razorpay."><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn ghost sm">Mark refunded</button></form><% } %></td></tr><% }) %>
+</tbody></table><% if (!rows.length) { %><p class="help" style="padding:14px">No orders found.</p><% } %></div>
+<%- include('_foot') %>

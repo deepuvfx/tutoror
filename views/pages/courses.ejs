@@ -1,0 +1,32 @@
+<%- include('../partials/head') %>
+<div class="page-head"><div class="glow" style="opacity:.6"></div><div class="wrap" style="position:relative">
+  <span class="pill"><i class="dot"></i>Courses</span>
+  <h1><%= activeSub ? activeSub.name : activeCat ? activeCat.name : 'All tutorials' %></h1>
+  <p><%= activeCat ? 'Short ' + activeCat.name + ' tutorials' + (activeSub ? ' on ' + activeSub.name : '') + ', with lifetime access.' : 'Browse every tutorial by category and sub-category.' %></p>
+</div></div>
+<div class="wrap courses-layout">
+  <aside class="filters">
+    <h4>Categories</h4>
+    <a href="/courses<%= q ? '?q=' + encodeURIComponent(q) : '' %>" class="<%= !activeCat ? 'a' : '' %>">All tutorials</a>
+    <% cats.forEach(c => { const open = activeCat && activeCat.id === c.id; %>
+      <a href="/courses?cat=<%= c.slug %>" class="<%= open && !activeSub ? 'a' : '' %>"><%= c.name %> <small><%= c.n %></small></a>
+      <% if (open && c.subs.length) { %><div class="subs"><% c.subs.forEach(s => { %><a href="/courses?sub=<%= s.slug %>" class="<%= activeSub && activeSub.id === s.id ? 'a' : '' %>"><%= s.name %> <small><%= s.n %></small></a><% }) %></div><% } %>
+    <% }) %>
+  </aside>
+  <div>
+    <div class="toolbar">
+      <span style="color:var(--dim);font-size:14px"><%= courses.length %> tutorial<%= courses.length === 1 ? '' : 's' %><%= q ? ' for “' + q + '”' : '' %></span>
+      <form method="get" action="/courses">
+        <% if (activeSub) { %><input type="hidden" name="sub" value="<%= activeSub.slug %>"><% } else if (activeCat) { %><input type="hidden" name="cat" value="<%= activeCat.slug %>"><% } %>
+        <input class="input" name="q" value="<%= q %>" placeholder="Search tutorials" aria-label="Search">
+        <select class="input" name="sort" data-autosubmit aria-label="Sort">
+          <option value="">Most popular</option><option value="new" <%= sort==='new'?'selected':'' %>>Newest</option>
+          <option value="price-asc" <%= sort==='price-asc'?'selected':'' %>>Price: low to high</option><option value="price-desc" <%= sort==='price-desc'?'selected':'' %>>Price: high to low</option>
+        </select>
+      </form>
+    </div>
+    <% if (courses.length) { %><div class="grid g3"><% courses.forEach(c => { %><%- include('../partials/card', { c, owned: owned.has(c.id) }) %><% }) %></div>
+    <% } else { %><div class="empty"><h3>No tutorials found</h3><p>Try another search or category.</p><a class="btn" href="/courses">See all tutorials</a></div><% } %>
+  </div>
+</div>
+<%- include('../partials/foot') %>

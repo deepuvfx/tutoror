@@ -1,0 +1,38 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>Lessons & videos</h1><p><a class="link" href="/admin/courses/<%= c.id %>">← <%= c.title %></a></p></div><a class="btn ghost" href="/courses/<%= c.slug %>" target="_blank">View on site ↗</a></div>
+<div class="panel" style="background:#0e0e1a"><h2>How videos work</h2><p class="help" style="font-size:13.5px">Each lesson can have one video per language. Learners switch language in the player. You can <b>upload a video file</b> (stored on your server and only streamed to buyers), or <b>paste a link</b>: YouTube (set the video to Unlisted), Vimeo, Bunny Stream embed, or a direct .mp4 link. Tick “Free preview” to let anyone watch that lesson on the course page.</p></div>
+<% lessons.forEach((l, i) => { %>
+<div class="lesson" id="l<%= l.id %>">
+  <form method="post" action="/admin/lessons/<%= l.id %>" class="top"><input type="hidden" name="_csrf" value="<%= csrf %>">
+    <span class="badge" style="margin-bottom:12px"><%= i + 1 %></span>
+    <label class="field" style="flex:1;min-width:220px"><span>Lesson title</span><input class="input" name="title" value="<%= l.title %>"></label>
+    <label class="field" style="width:110px"><span>Minutes</span><input class="input" type="number" name="duration_min" value="<%= l.duration_min || '' %>"></label>
+    <label class="check" style="margin-bottom:12px"><input type="checkbox" name="is_preview" <%= l.is_preview ? 'checked' : '' %>> Free preview</label>
+    <button class="btn ghost sm" style="margin-bottom:6px">Save</button>
+  </form>
+  <div class="row-actions" style="margin-top:10px">
+    <form method="post" action="/admin/lessons/<%= l.id %>/move"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="dir" value="up"><button class="btn ghost sm" <%= i === 0 ? 'disabled' : '' %>>↑</button></form>
+    <form method="post" action="/admin/lessons/<%= l.id %>/move"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="dir" value="down"><button class="btn ghost sm" <%= i === lessons.length - 1 ? 'disabled' : '' %>>↓</button></form>
+    <form method="post" action="/admin/lessons/<%= l.id %>/delete" data-confirm="Delete this lesson and its videos?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger sm">Delete lesson</button></form>
+  </div>
+  <div class="vids">
+    <% if (!l.videos.length) { %><p class="help" style="margin:0 0 6px">No videos yet.</p><% } %>
+    <% l.videos.forEach(v => { %><div class="vid"><span><span class="badge ok"><%= v.lang_name %></span>&nbsp; <%= v.source_type === 'upload' ? '📁 ' + (v.original_name || 'Uploaded file') : v.source_type === 'embed' ? '🔗 Embed' : '🔗 Video link' %> <code><%= v.source_type === 'upload' ? '' : v.source %></code></span>
+      <span class="row-actions"><a class="btn ghost sm" target="_blank" href="<%= v.source_type === 'upload' ? '/media/video/' + v.id : v.source %>">Play</a>
+      <form method="post" action="/admin/videos/<%= v.id %>/delete" data-confirm="Remove this video?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger sm">Remove</button></form></span></div><% }) %>
+    <form class="addvid" method="post" action="/admin/lessons/<%= l.id %>/videos?_csrf=<%= csrf %>" enctype="multipart/form-data" data-upload>
+      <label class="field"><span>Language</span><select class="input" name="lang_code"><% langs.forEach(lg => { %><option value="<%= lg.code %>" <%= l.videos.some(v => v.lang_code === lg.code) ? '' : '' %>><%= lg.name %><%= l.videos.some(v => v.lang_code === lg.code) ? ' (replace)' : '' %></option><% }) %></select></label>
+      <div class="cols2" style="gap:10px"><label class="field"><span>Upload video file (max <%= maxMb >= 1024 ? (maxMb/1024) + ' GB' : maxMb + ' MB' %>)</span><input class="input" type="file" name="file" accept="video/*"></label>
+      <label class="field"><span>…or paste a link</span><input class="input" name="url" placeholder="https://youtu.be/… or https://player.vimeo.com/…"></label></div>
+      <button class="btn sm" style="margin-bottom:4px">Add video</button>
+      <div class="help" data-progress hidden style="grid-column:1/-1"></div>
+    </form>
+  </div>
+</div><% }) %>
+<div class="panel"><h2>Add a lesson</h2>
+<form method="post" action="/admin/courses/<%= c.id %>/lessons" class="inline" style="align-items:flex-end"><input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label class="field" style="flex:1;min-width:240px;margin:0"><span>Lesson title</span><input class="input" name="title" required placeholder="e.g. Setting up your first Project"></label>
+  <label class="field" style="width:110px;margin:0"><span>Minutes</span><input class="input" type="number" name="duration_min"></label>
+  <label class="check" style="margin-bottom:12px"><input type="checkbox" name="is_preview"> Free preview</label>
+  <button class="btn" style="margin-bottom:2px">+ Add lesson</button></form></div>
+<%- include('_foot') %>

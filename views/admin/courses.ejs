@@ -1,0 +1,13 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>Courses</h1><p><%= rows.length %> course<%= rows.length === 1 ? '' : 's' %></p></div>
+<div class="inline"><form method="get" class="inline"><input class="input" name="q" value="<%= q %>" placeholder="Search courses"></form><a class="btn" href="/admin/courses/new">+ New course</a></div></div>
+<div class="panel" style="padding:8px 14px;overflow-x:auto"><table class="t"><thead><tr><th></th><th>Course</th><th>Category</th><th>Price</th><th>Lessons</th><th>Languages</th><th>Sales</th><th>Status</th><th></th></tr></thead><tbody>
+<% rows.forEach(c => { %><tr>
+<td><div style="width:72px;height:42px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,<%= c.grad1 %>,<%= c.grad2 %>)"><% if (c.thumb_image) { %><img src="<%= c.thumb_image %>" style="width:100%;height:100%;object-fit:cover"><% } %></div></td>
+<td><a href="/admin/courses/<%= c.id %>"><b><%= c.title %></b></a><% if (c.featured) { %> <span class="badge">Featured</span><% } %></td>
+<td style="color:var(--muted)"><%= c.cat_name || '—' %><%= c.sub_name ? ' › ' + c.sub_name : '' %></td>
+<td><%= c.price_paise ? inr(c.price_paise) : 'Free' %></td><td><%= c.lesson_count %></td><td><%= c.nlangs %></td><td><%= c.sales %></td>
+<td><span class="badge <%= c.published ? 'ok' : '' %>"><%= c.published ? 'Published' : 'Draft' %></span></td>
+<td class="row-actions"><a class="btn ghost sm" href="/admin/courses/<%= c.id %>">Edit</a><a class="btn ghost sm" href="/admin/courses/<%= c.id %>/lessons">Lessons & videos</a></td></tr><% }) %>
+</tbody></table></div>
+<%- include('_foot') %>

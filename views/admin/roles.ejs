@@ -1,0 +1,15 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>Roles</h1><p>A role is a set of permissions. Assign roles to admin users on the Admin users page.</p></div><a class="btn ghost" href="/admin/staff">← Admin users</a></div>
+<div class="cols2" style="grid-template-columns:1.6fr 1fr;align-items:start"><div>
+<% rows.forEach(r => { %><div class="panel"><form method="post" action="/admin/roles/<%= r.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="inline" style="margin-bottom:14px"><input class="input" name="name" value="<%= r.name %>" style="flex:1;font-weight:700"><span class="help" style="margin:0"><%= r.n %> user<%= r.n === 1 ? '' : 's' %></span></div>
+  <div class="cols2" style="gap:4px 16px"><% Object.entries(PERMISSIONS).forEach(([k, label]) => { %><label class="check"><input type="checkbox" name="perm_<%= k %>" <%= r.perms.includes(k) ? 'checked' : '' %>> <%= label %></label><% }) %></div>
+  <div class="row-actions" style="margin-top:6px"><button class="btn sm">Save role</button><button class="btn danger sm" formaction="/admin/roles/<%= r.id %>/delete">Delete</button></div></form></div><% }) %>
+</div>
+<div class="panel"><h2>New role</h2><form method="post" action="/admin/roles"><input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label class="field"><span>Role name</span><input class="input" name="name" required placeholder="e.g. Video Editor"></label>
+  <% Object.entries(PERMISSIONS).forEach(([k, label]) => { %><label class="check"><input type="checkbox" name="perm_<%= k %>"> <%= label %></label><% }) %>
+  <p class="help" style="margin-bottom:14px">Managing admin users and roles is always reserved for the main admin.</p>
+  <button class="btn block">Create role</button></form></div>
+</div>
+<%- include('_foot') %>

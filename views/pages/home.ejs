@@ -1,0 +1,69 @@
+<%- include('../partials/head') %>
+<header class="hero"><div class="glow"></div><div class="glow2"></div><div class="wrap"><div>
+  <% if (site.hero_badge) { %><span class="pill"><i class="dot"></i><%= site.hero_badge %></span><% } %>
+  <h1><%- site.hero_title.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/\*(.+?)\*/g, '<span class="grad">$1</span>') %></h1>
+  <p class="lead"><%= site.hero_text %></p>
+  <form class="search" action="/courses" method="get" role="search">
+    <input name="q" placeholder="Search tutorials — e.g. “Claude Projects”" aria-label="Search tutorials">
+    <button class="btn">Search</button>
+  </form>
+  <div class="stats">
+    <div><b><%= stats.tutorials %></b><span>Tutorials</span></div>
+    <div><b><%= stats.categories %></b><span>Categories</span></div>
+    <% if (stats.languages) { %><div><b><%= stats.languages %></b><span>Languages</span></div><% } %>
+    <div><b>Lifetime</b><span>Access on every purchase</span></div>
+  </div>
+</div>
+<% if (featured) { %>
+<a class="player" href="/courses/<%= featured.slug %>">
+  <div class="screen grid" style="background:linear-gradient(135deg,<%= featured.grad1 %>,<%= featured.grad2 %>)">
+    <% if (featured.thumb_image) { %><img src="<%= featured.thumb_image %>" alt=""><% } %>
+    <div class="play"></div>
+  </div>
+  <div class="pmeta"><div><h4><%= featured.title %></h4><p><%= featured.cat_name %> › <%= featured.sub_name %><% if (featured.duration_min) { %> · <%= featured.duration_min %> min<% } %></p></div>
+    <% if (featured.langs.length) { %><div class="langsw"><% featured.langs.slice(0,5).forEach(l => { %><span class="<%= l.code === lang ? 'a' : '' %>"><%= l.code %></span><% }) %></div><% } %>
+  </div>
+  <div class="bar"><i style="width:100%"></i></div>
+</a>
+<% } %>
+</div></header>
+
+<section class="s wrap"><div class="sh"><div><h2>Browse by category</h2><p>Every main category has focused sub-categories so you find exactly what you need.</p></div><a class="link" href="/courses">All courses →</a></div>
+<div class="cats">
+<% cats.forEach(c => { %>
+  <div class="cat"><a href="/courses?cat=<%= c.slug %>"><div class="ic" style="background:<%= c.color %>22;color:<%= c.color %>"><%= c.name[0] %></div><h3><%= c.name %></h3><small><%= c.n %> tutorial<%= c.n === 1 ? '' : 's' %></small></a>
+  <div class="chips"><% c.subs.forEach(s => { %><a href="/courses?sub=<%= s.slug %>"><%= s.name %></a><% }) %></div></div>
+<% }) %>
+</div></section>
+
+<section class="s wrap"><div class="sh"><div><h2>Popular tutorials</h2><p>Bite-sized, practical lessons with lifetime access.</p></div><a class="link" href="/courses">View all courses →</a></div>
+<div class="tabs"><a class="a" href="/courses">All</a><% tabs.forEach(t => { %><a href="/courses?cat=<%= t.slug %>"><%= t.name %></a><% }) %></div>
+<% if (popular.length) { %><div class="grid"><% popular.forEach(c => { %><%- include('../partials/card', { c, owned: owned.has(c.id) }) %><% }) %></div>
+<% } else { %><div class="empty"><h3>New tutorials are on the way</h3><p>Check back soon.</p></div><% } %>
+</section>
+
+<section class="s wrap"><div class="sh"><div><h2>How it works</h2></div></div>
+<div class="how">
+  <div class="step"><span class="n">01</span><h3>Sign in with Google</h3><p>One click with your Gmail account. No new passwords to remember.</p></div>
+  <div class="step"><span class="n">02</span><h3>Pay once per tutorial</h3><p>Buy single tutorials securely with UPI, cards, net banking or wallets.</p></div>
+  <div class="step"><span class="n">03</span><h3>Lifetime access</h3><p>Everything you buy appears in your dashboard — forever, in every language it's available in.</p></div>
+</div></section>
+
+<section class="s wrap"><div class="sh"><div><h2>Your personal library</h2><p>Every purchase lives in your dashboard with lifetime access.</p></div></div>
+<div class="dash">
+  <div class="side">
+    <% if (user) { %><div class="u"><span class="av"><% if (user.avatar) { %><img src="<%= user.avatar %>" alt="" referrerpolicy="no-referrer"><% } else { %><%= (user.name||user.email)[0].toUpperCase() %><% } %></span><div style="min-width:0"><b><%= user.name || 'You' %></b><small><%= user.email %></small></div></div><% } %>
+    <a class="a" href="/dashboard">📚 My Tutorials</a><a href="/dashboard/purchases">🧾 Purchases</a><a href="/courses">🔎 Browse courses</a><a href="/support">💬 Support</a>
+  </div>
+  <div class="main">
+    <% if (user && library.length) { %>
+      <h3>My Tutorials</h3><p>Your latest purchases · lifetime access</p>
+      <div class="lib"><% library.forEach(c => { %><a class="li" href="/learn/<%= c.slug %>"><%- include('../partials/thumb', { c, owned: false }) %><h5><%= c.title %></h5><div class="row"><span><%= c.cat_name %> › <%= c.sub_name %></span><span class="life">● Lifetime</span></div></a><% }) %></div>
+    <% } else if (user) { %>
+      <div class="empty" style="margin-top:10px"><h3>Your library is empty</h3><p>Tutorials you buy will appear here with lifetime access.</p><a class="btn" href="/courses">Browse tutorials</a></div>
+    <% } else { %>
+      <div class="empty" style="margin-top:10px"><h3>Sign in to see your tutorials</h3><p>Use your Gmail account — every tutorial you buy is saved here for life.</p><a class="gbtn" style="margin-top:18px" href="/auth/google?next=/dashboard"><%- include('../partials/gicon') %>Sign in with Google</a></div>
+    <% } %>
+  </div>
+</div></section>
+<%- include('../partials/foot') %>

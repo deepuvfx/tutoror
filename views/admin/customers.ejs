@@ -1,0 +1,7 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>Customers</h1><p>Everyone who has signed in with Google.</p></div><form method="get" class="inline"><input class="input" name="q" value="<%= q %>" placeholder="Search name or email"><button class="btn ghost sm">Search</button></form></div>
+<div class="panel" style="padding:8px 14px;overflow-x:auto"><table class="t"><thead><tr><th>Customer</th><th>Joined</th><th>Last sign-in</th><th>Tutorials</th><th>Spent</th><th></th></tr></thead><tbody>
+<% rows.forEach(u => { %><tr><td><b><%= u.name || '—' %></b><div class="help" style="margin:2px 0 0"><%= u.email %></div></td><td><%= u.created_at.slice(0,10) %></td><td><%= (u.last_login || '—').slice(0,10) %></td><td><%= u.owned %></td><td><%= inr(u.spent) %></td>
+<td><% if (u.blocked) { %><span class="badge bad">Blocked</span> <% } %><a class="btn ghost sm" href="/admin/customers/<%= u.id %>">Open</a></td></tr><% }) %>
+</tbody></table><% if (!rows.length) { %><p class="help" style="padding:14px">No customers yet.</p><% } %></div>
+<%- include('_foot') %>

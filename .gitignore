@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/
+storage/videos/*
+!storage/videos/.gitkeep
+public/uploads/*
+!public/uploads/.gitkeep

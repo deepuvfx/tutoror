@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="<%= lang %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= title ? title + ' · ' + site.site_name : site.site_name + ' — ' + site.tagline %></title>
+<meta name="description" content="<%= locals.description || site.tagline %>">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="/"><span class="mark">▶</span><span><%= site.site_name %></span></a>
+    <div class="menu">
+      <a href="/" class="<%= path === '/' ? 'on' : '' %>">Home</a>
+      <a href="/about" class="<%= path === '/about' ? 'on' : '' %>">About</a>
+      <a href="/courses" class="<%= path.startsWith('/courses') ? 'on' : '' %>">Courses</a>
+      <a href="/support" class="<%= path === '/support' ? 'on' : '' %>">Support</a>
+    </div>
+    <div class="right">
+      <form class="lang" method="post" action="/language">
+        <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="back" value="<%= path %>">
+        <label class="sr" for="langsel">Tutorial language</label>
+        <select id="langsel" name="lang" data-autosubmit title="Preferred tutorial language">
+          <% languages.forEach(l => { %><option value="<%= l.code %>" <%= l.code === lang ? 'selected' : '' %>><%= l.name %></option><% }) %>
+        </select>
+      </form>
+      <% if (user) { %>
+        <div class="dd" tabindex="0">
+          <span class="userbtn"><span class="av"><% if (user.avatar) { %><img src="<%= user.avatar %>" alt="" referrerpolicy="no-referrer"><% } else { %><%= (user.name || user.email)[0].toUpperCase() %><% } %></span><span class="nm"><%= (user.name || user.email).split(' ')[0] %></span></span>
+          <div class="dd-menu">
+            <a href="/dashboard">📚 My Tutorials</a>
+            <a href="/dashboard/purchases">🧾 Purchases</a>
+            <form method="post" action="/auth/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button>↩ Sign out</button></form>
+          </div>
+        </div>
+      <% } else { %>
+        <a class="gbtn" href="/auth/google?next=<%= encodeURIComponent(path === '/' ? '/dashboard' : path) %>"><%- include('gicon') %><span class="t">Sign in with Google</span></a>
+      <% } %>
+      <button class="burger" aria-label="Menu" data-burger><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+<% if (locals.testMode) { %><div style="background:#f59e0b;color:#111;text-align:center;font-size:13px;font-weight:600;padding:8px 12px">Test mode: test sign-in and simulated payments are switched on. Turn TEST_MODE off before going live.</div><% } %>
+<% if (locals.flash) { %><div class="wrap"><div class="flash <%= flash.type %>"><%= flash.text %></div></div><% } %>

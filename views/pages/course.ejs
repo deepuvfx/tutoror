@@ -1,0 +1,59 @@
+<%- include('../partials/head') %>
+<div class="wrap cp">
+  <div>
+    <div class="crumbs"><a href="/courses">Courses</a> › <a href="/courses?cat=<%= course.cat_slug %>"><%= course.cat_name %></a><% if (course.sub_name) { %> › <a href="/courses?sub=<%= course.sub_slug %>"><%= course.sub_name %></a><% } %></div>
+    <div class="player" style="padding:12px">
+      <% if (previewVideo && !owned) { %>
+        <div class="vplayer" style="border:0">
+          <% if (previewVideo.source_type === 'embed') { %><iframe src="<%= previewVideo.source %>" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Preview"></iframe>
+          <% } else { %><video controls preload="metadata" controlsList="nodownload" src="<%= previewVideo.source_type === 'upload' ? '/media/video/' + previewVideo.id : previewVideo.source %>"></video><% } %>
+        </div>
+        <div class="pmeta"><div><h4>Free preview: <%= preview.title %></h4></div></div>
+      <% } else { %>
+        <a href="<%= owned ? '/learn/' + course.slug : '#buy' %>" class="screen grid" style="background:linear-gradient(135deg,<%= course.grad1 %>,<%= course.grad2 %>)">
+          <% if (course.thumb_image) { %><img src="<%= course.thumb_image %>" alt=""><% } else { %><div class="tt"><%= course.short_title || course.title %></div><% } %>
+          <div class="play"></div>
+        </a>
+      <% } %>
+    </div>
+    <h1><%= course.title %></h1>
+    <p class="sum"><%= course.summary %></p>
+
+    <% if (langs.length) { %>
+      <h2 class="h">Available languages</h2>
+      <div class="langsw" style="gap:8px"><% langs.forEach(l => { %><a href="/courses/<%= course.slug %>?lang=<%= l.code %>" class="<%= l.code === pick ? 'a' : '' %>" style="text-transform:none;font-size:14px;padding:9px 14px"><%= l.name %><% if (l.native_name && l.native_name !== l.name) { %> · <%= l.native_name %><% } %></a><% }) %></div>
+    <% } %>
+
+    <% if (course.description) { %><h2 class="h">About this tutorial</h2><div class="prose"><% String(course.description).split(/\n\s*\n/).forEach(p => { %><p><%= p %></p><% }) %></div><% } %>
+
+    <h2 class="h">Lessons</h2>
+    <% if (lessons.length) { %><div class="lessons"><% lessons.forEach((l, i) => { %><div class="l"><span style="display:flex;align-items:center"><span class="ix"><%= i + 1 %></span><%= l.title %><% if (l.is_preview) { %>&nbsp;<span class="badge ok">Free preview</span><% } %></span><small><%= l.duration_min ? l.duration_min + ' min' : '' %></small></div><% }) %></div>
+    <% } else { %><p style="color:var(--dim)">Lessons for this tutorial are being prepared. If you buy now, they'll appear in your dashboard as soon as they're published.</p><% } %>
+  </div>
+
+  <aside id="buy"><div class="box buybox">
+    <% if (owned) { %>
+      <span class="badge ok">In your library</span>
+      <h3 style="font-size:22px;margin:14px 0 6px">You own this tutorial</h3><p style="color:var(--muted);margin-bottom:20px">Lifetime access — watch any time, in any available language.</p>
+      <a class="btn block" href="/learn/<%= course.slug %>">Start watching</a>
+    <% } else { %>
+      <div class="price"><b><%= course.price_paise ? inr(course.price_paise) : 'Free' %></b><% if (course.compare_price_paise > course.price_paise) { %><s><%= inr(course.compare_price_paise) %></s><% } %></div>
+      <% if (course.compare_price_paise > course.price_paise) { %><div class="save">You save <%= Math.round((1 - course.price_paise / course.compare_price_paise) * 100) %>%</div><% } else { %><div style="height:14px"></div><% } %>
+      <% if (user) { %>
+        <form method="post" action="/checkout/<%= course.slug %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn block"><%= course.price_paise ? 'Buy now' : 'Get it free' %></button></form>
+      <% } else { %>
+        <a class="gbtn" style="width:100%;justify-content:center;padding:13px" href="/auth/google?next=<%= encodeURIComponent('/courses/' + course.slug + '#buy') %>"><%- include('../partials/gicon') %>Sign in with Google to buy</a>
+      <% } %>
+    <% } %>
+    <ul class="incl">
+      <li>Lifetime access in your dashboard</li>
+      <% if (course.duration_min) { %><li><%= course.duration_min %> minutes of focused video</li><% } %>
+      <% if (lessons.length) { %><li><%= lessons.length %> lesson<%= lessons.length > 1 ? 's' : '' %></li><% } %>
+      <% if (langs.length) { %><li>Watch in <%= langs.map(l => l.name).join(', ') %></li><% } %>
+      <li>Secure payment by Razorpay — UPI, cards, net banking</li>
+    </ul>
+  </div></aside>
+</div>
+<% if (related.length) { %><section class="s wrap" style="padding-top:20px"><div class="sh"><div><h2>More <%= course.cat_name %> tutorials</h2></div><a class="link" href="/courses?cat=<%= course.cat_slug %>">View all →</a></div>
+<div class="grid"><% related.forEach(c => { %><%- include('../partials/card', { c, owned: ownedSet.has(c.id) }) %><% }) %></div></section><% } %>
+<%- include('../partials/foot') %>

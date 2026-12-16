@@ -1,0 +1,8 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>My account</h1><p><%= admin.email %> · <%= admin.is_owner ? 'Main admin' : admin.role_name || 'No role' %></p></div></div>
+<div class="panel" style="max-width:480px"><h2>Change password</h2><form method="post" action="/admin/account"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label class="field"><span>Current password</span><input class="input" type="password" name="current" required></label>
+<label class="field"><span>New password (10+ characters)</span><input class="input" type="password" name="password" required minlength="10" autocomplete="new-password"></label>
+<label class="field"><span>Repeat new password</span><input class="input" type="password" name="confirm" required minlength="10" autocomplete="new-password"></label>
+<button class="btn">Change password</button></form></div>
+<%- include('_foot') %>

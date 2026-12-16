@@ -1,0 +1,5 @@
+<div class="th" style="background:linear-gradient(135deg,<%= c.grad1 %>,<%= c.grad2 %>)">
+  <% if (c.thumb_image) { %><img src="<%= c.thumb_image %>" alt="" loading="lazy"><% } else { %><div class="tt"><%= c.short_title || c.title %></div><% } %>
+  <% if (locals.owned) { %><span class="own">Owned</span><% } %>
+  <% if (c.duration_min) { %><span class="dur"><%= c.duration_min %> min</span><% } %>
+</div>

@@ -1,0 +1,12 @@
+<%- include('_head') %>
+<div class="ah"><div><h1><%= u.name || u.email %></h1><p><%= u.email %> · joined <%= u.created_at.slice(0,10) %><%= u.preferred_lang ? ' · prefers ' + u.preferred_lang.toUpperCase() : '' %></p></div>
+<form method="post" action="/admin/customers/<%= u.id %>/block" data-confirm="<%= u.blocked ? 'Unblock' : 'Block' %> this customer?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn <%= u.blocked ? 'ok' : 'danger' %> sm"><%= u.blocked ? 'Unblock customer' : 'Block customer' %></button></form></div>
+<div class="cols2" style="grid-template-columns:1.6fr 1fr;align-items:start">
+<div class="panel" style="overflow-x:auto"><h2>Purchases</h2><table class="t"><thead><tr><th>#</th><th>Course</th><th>Amount</th><th>Method</th><th>Status</th><th></th></tr></thead><tbody>
+<% purchases.forEach(p => { %><tr><td><%= p.id %></td><td><%= p.title %></td><td><%= inr(p.amount_paise) %></td><td><%= p.provider %></td><td><span class="badge <%= p.status === 'paid' ? 'ok' : '' %>"><%= p.status === 'created' ? 'unpaid' : p.status %></span></td>
+<td><% if (p.status === 'paid') { %><form method="post" action="/admin/purchases/<%= p.id %>/revoke" data-confirm="Remove this customer's access to “<%= p.title %>”?"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn ghost sm">Remove access</button></form><% } %></td></tr><% }) %>
+</tbody></table><% if (!purchases.length) { %><p class="help">No purchases.</p><% } %></div>
+<div class="panel"><h2>Give free access</h2><p class="help" style="margin:-6px 0 14px">Adds a course to this customer's dashboard without payment (e.g. for a giveaway or a support fix).</p>
+<form method="post" action="/admin/customers/<%= u.id %>/grant"><input type="hidden" name="_csrf" value="<%= csrf %>"><label class="field"><span>Course</span><select class="input" name="course_id"><% courses.forEach(c => { %><option value="<%= c.id %>"><%= c.title %></option><% }) %></select></label><button class="btn block" <%= courses.length ? '' : 'disabled' %>>Grant lifetime access</button></form></div>
+</div>
+<%- include('_foot') %>

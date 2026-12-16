@@ -1,0 +1,27 @@
+<%- include('../partials/head') %>
+<div class="page-head"><div class="glow" style="opacity:.6"></div><div class="wrap" style="position:relative">
+  <span class="pill"><i class="dot"></i>Support</span><h1>How can we help?</h1><p>Find quick answers below, or send us a message and we'll get back to you by email.</p>
+</div></div>
+<section class="s wrap" style="padding-top:10px"><div class="two">
+  <div><h2 class="h" style="margin-top:0">Frequently asked questions</h2>
+    <div class="faq"><% faq.forEach((f, i) => { %><details <%= i === 0 ? 'open' : '' %>><summary><%= f.q %></summary><p><%= f.a %></p></details><% }) %></div>
+    <% if (site.support_email || site.support_phone) { %><div class="box" style="margin-top:28px"><h3 style="margin-bottom:10px">Contact details</h3>
+      <% if (site.support_email) { %><p style="color:var(--muted)">Email: <a class="link" href="mailto:<%= site.support_email %>"><%= site.support_email %></a></p><% } %>
+      <% if (site.support_phone) { %><p style="color:var(--muted)">Phone / WhatsApp: <%= site.support_phone %></p><% } %>
+      <% if (site.business_address) { %><p style="color:var(--muted);white-space:pre-line">Address: <%= site.business_address %></p><% } %></div><% } %>
+  </div>
+  <div id="contact" class="box" style="align-self:start">
+    <h2 style="font-size:24px;margin-bottom:6px">Send us a message</h2><p style="color:var(--dim);margin-bottom:22px">We usually reply within one working day.</p>
+    <% if (sent) { %><div class="flash ok">Thanks! Your message has been sent. We'll reply to your email soon.</div><% } %>
+    <form method="post" action="/support">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="sr">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="field"><span>Your name</span><input class="input" name="name" value="<%= user ? user.name || '' : '' %>" maxlength="120"></label>
+      <label class="field"><span>Email</span><input class="input" type="email" name="email" required value="<%= user ? user.email : '' %>"></label>
+      <label class="field"><span>Subject</span><input class="input" name="subject" required maxlength="200" placeholder="e.g. Payment done but tutorial not showing"></label>
+      <label class="field"><span>Message</span><textarea class="input" name="message" required maxlength="5000" placeholder="Include your payment ID if it's about a purchase."></textarea></label>
+      <button class="btn block">Send message</button>
+    </form>
+  </div>
+</div></section>
+<%- include('../partials/foot') %>

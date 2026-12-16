@@ -1,0 +1,26 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>Settings & pages</h1><p>Your brand name, contact details and the text on the About, Support and legal pages.</p></div></div>
+<form method="post" action="/admin/settings"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<div class="cols2" style="align-items:start"><div>
+<div class="panel"><h2>Brand</h2>
+  <label class="field"><span>Website name</span><input class="input" name="site_name" value="<%= s.site_name %>" required></label>
+  <label class="field"><span>Tagline</span><input class="input" name="tagline" value="<%= s.tagline %>"></label></div>
+<div class="panel"><h2>Home page hero</h2>
+  <label class="field"><span>Small badge above the headline</span><input class="input" name="hero_badge" value="<%= s.hero_badge %>"><div class="help">Leave empty to hide it.</div></label>
+  <label class="field"><span>Headline</span><input class="input" name="hero_title" value="<%= s.hero_title %>"><div class="help">Wrap words in *asterisks* to give them the purple-to-cyan colour.</div></label>
+  <label class="field"><span>Intro text</span><textarea class="input" name="hero_text" style="min-height:90px"><%= s.hero_text %></textarea></label></div>
+<div class="panel"><h2>Contact details</h2><p class="help" style="margin:-6px 0 14px">Shown on the Support page, footer and receipts.</p>
+  <label class="field"><span>Support email</span><input class="input" type="email" name="support_email" value="<%= s.support_email %>"></label>
+  <label class="field"><span>Phone / WhatsApp</span><input class="input" name="support_phone" value="<%= s.support_phone %>"></label>
+  <label class="field"><span>Business name & address</span><textarea class="input" name="business_address" style="min-height:90px"><%= s.business_address %></textarea><div class="help">Razorpay requires your business address to be visible on the website.</div></label></div>
+</div><div>
+<div class="panel"><h2>About page</h2><textarea class="input" name="about_text" style="min-height:220px"><%= s.about_text %></textarea><div class="help">Leave an empty line between paragraphs.</div></div>
+<div class="panel"><h2>Support FAQ</h2><textarea class="input" name="faq" style="min-height:200px"><%= s.faq %></textarea><div class="help">One question per line: <b>Question|Answer</b></div></div>
+</div></div>
+<div class="panel"><h2>Legal pages</h2><p class="help" style="margin:-6px 0 14px">Starting text is provided. Please have it reviewed for your business before going live.</p>
+<div class="cols3">
+  <label class="field"><span>Terms of Use</span><textarea class="input" name="terms_text" style="min-height:260px"><%= s.terms_text %></textarea></label>
+  <label class="field"><span>Privacy Policy</span><textarea class="input" name="privacy_text" style="min-height:260px"><%= s.privacy_text %></textarea></label>
+  <label class="field"><span>Refund Policy</span><textarea class="input" name="refund_text" style="min-height:260px"><%= s.refund_text %></textarea></label></div></div>
+<button class="btn">Save settings</button></form>
+<%- include('_foot') %>

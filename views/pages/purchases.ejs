@@ -1,0 +1,9 @@
+<%- include('../partials/head') %>
+<section class="s wrap" style="padding-top:40px"><div class="dash"><%- include('_dashside') %>
+<div class="main"><h3>Purchases</h3><p>Your payment history and receipts.</p>
+<% if (orders.length) { %><div style="overflow-x:auto"><table class="t"><thead><tr><th>Tutorial</th><th class="hide-sm">Date</th><th>Amount</th><th class="hide-sm">Payment ID</th><th></th></tr></thead><tbody>
+<% orders.forEach(o => { %><tr><td><a href="/learn/<%= o.slug %>"><%= o.title %></a><% if (o.status === 'duplicate') { %> <span class="badge warn">Duplicate payment</span><% } %></td><td class="hide-sm"><%= (o.paid_at || o.created_at).slice(0,10) %></td><td><%= o.amount_paise ? inr(o.amount_paise) : 'Free' %></td><td class="hide-sm" style="color:var(--dim);font-size:12.5px"><%= o.razorpay_payment_id || '—' %></td><td><a class="link" href="/dashboard/receipt/<%= o.id %>" target="_blank">Receipt</a></td></tr><% }) %>
+</tbody></table></div>
+<% } else { %><div class="empty"><h3>No purchases yet</h3><a class="btn" href="/courses">Browse tutorials</a></div><% } %>
+</div></div></section>
+<%- include('../partials/foot') %>

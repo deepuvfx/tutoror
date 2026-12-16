@@ -1,0 +1,20 @@
+<%- include('../partials/head') %>
+<div class="page-head"><div class="glow" style="opacity:.6"></div><div class="wrap" style="position:relative">
+  <span class="pill"><i class="dot"></i>About <%= site.site_name %></span>
+  <h1>Short tutorials. <span class="grad">Real skills.</span></h1>
+  <p><%= site.tagline %></p>
+</div></div>
+<section class="s wrap" style="padding-top:10px"><div class="two">
+  <div class="prose"><% paras.forEach(p => { %><p><%= p %></p><% }) %></div>
+  <div>
+    <div class="how" style="grid-template-columns:1fr 1fr">
+      <div class="step"><span class="n">Tutorials</span><h3 style="font-size:40px;margin:8px 0 0"><%= stats.tutorials %></h3></div>
+      <div class="step"><span class="n">Categories</span><h3 style="font-size:40px;margin:8px 0 0"><%= stats.categories %></h3></div>
+      <div class="step"><span class="n">Access</span><h3 style="font-size:28px;margin:8px 0 0">Lifetime</h3></div>
+      <div class="step"><span class="n">Sign-in</span><h3 style="font-size:28px;margin:8px 0 0">Google</h3></div>
+    </div>
+  </div>
+</div></section>
+<section class="s wrap"><div class="sh"><div><h2>What we teach</h2></div><a class="link" href="/courses">Browse courses →</a></div>
+<div class="cats"><% cats.forEach(c => { %><a class="cat" href="/courses?cat=<%= c.slug %>"><div class="ic" style="background:<%= c.color %>22;color:<%= c.color %>"><%= c.name[0] %></div><h3><%= c.name %></h3><small><%= c.subs.map(s => s.name).join(' · ') %></small></a><% }) %></div></section>
+<%- include('../partials/foot') %>

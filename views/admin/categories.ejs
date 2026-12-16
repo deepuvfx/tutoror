@@ -1,0 +1,22 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>Categories</h1><p>Main categories (e.g. Claude) and their sub-categories (e.g. Claude Code).</p></div></div>
+<div class="cols2" style="grid-template-columns:1.6fr 1fr;align-items:start">
+<div><% tree.forEach(m => { %><div class="panel">
+  <form method="post" action="/admin/categories/<%= m.id %>" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>">
+    <input class="input" type="color" name="color" value="<%= m.color %>"><input class="input" name="name" value="<%= m.name %>" style="flex:1;font-weight:700"><input class="input" type="number" name="position" value="<%= m.position %>" style="width:80px" title="Sort order">
+    <button class="btn ghost sm">Save</button><span class="help" style="margin:0"><%= m.n %> course<%= m.n === 1 ? '' : 's' %></span></form>
+  <form method="post" action="/admin/categories/<%= m.id %>/delete" data-confirm="Delete “<%= m.name %>” and its sub-categories?" style="margin-top:8px"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn danger sm">Delete</button></form>
+  <div style="margin:16px 0 0 18px;border-left:2px solid var(--line2);padding-left:14px">
+    <% m.subs.forEach(s => { %><form method="post" action="/admin/categories/<%= s.id %>" class="inline" style="margin-bottom:8px"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="color" value="<%= s.color %>">
+      <input class="input" name="name" value="<%= s.name %>" style="flex:1;padding:9px 12px;font-size:14px"><input class="input" type="number" name="position" value="<%= s.position %>" style="width:70px;padding:9px" title="Sort order">
+      <button class="btn ghost sm">Save</button><span class="help" style="margin:0;width:70px"><%= s.n %> course<%= s.n === 1 ? '' : 's' %></span>
+      <button class="btn danger sm" formaction="/admin/categories/<%= s.id %>/delete">✕</button></form><% }) %>
+    <form method="post" action="/admin/categories" class="inline"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="parent_id" value="<%= m.id %>">
+      <input class="input" name="name" placeholder="New sub-category" style="flex:1;padding:9px 12px;font-size:14px" required><button class="btn sm">+ Add</button></form>
+  </div></div><% }) %></div>
+<div class="panel"><h2>New main category</h2><form method="post" action="/admin/categories"><input type="hidden" name="_csrf" value="<%= csrf %>">
+  <label class="field"><span>Name</span><input class="input" name="name" required placeholder="e.g. Gemini"></label>
+  <label class="field"><span>Colour</span><input class="input" type="color" name="color" value="#8b5cf6"></label>
+  <button class="btn block">Add category</button></form></div>
+</div>
+<%- include('_foot') %>

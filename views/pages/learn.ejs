@@ -1,0 +1,36 @@
+<%- include('../partials/head') %>
+<div class="wrap learn">
+  <div>
+    <div class="crumbs" style="font-size:13px;color:var(--dim);margin-bottom:14px"><a href="/dashboard">My Tutorials</a> › <%= course.title %></div>
+    <div class="vplayer">
+      <% if (video) { %>
+        <% if (video.source_type === 'embed') { %><iframe src="<%= video.source %>" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="<%= lesson.title %>"></iframe>
+        <% } else { %><video controls autoplay playsinline preload="metadata" controlsList="nodownload" src="<%= video.source_type === 'upload' ? '/media/video/' + video.id : video.source %>"></video><% } %>
+      <% } else { %>
+        <div class="screen grid" style="height:100%;aspect-ratio:auto;background:linear-gradient(135deg,<%= course.grad1 %>,<%= course.grad2 %>)"><div class="tt" style="position:static;text-align:center;padding:20px"><%= lessons.length ? 'This lesson\'s video is being prepared' : 'Lessons are coming soon' %><br><span style="font-size:15px;font-weight:500;opacity:.85">You own this tutorial — it will play here as soon as it's published.</span></div></div>
+      <% } %>
+    </div>
+    <div class="vbar">
+      <div><h2><%= lesson ? lesson.title : course.title %></h2><p style="color:var(--dim);font-size:14px"><%= course.cat_name %> › <%= course.sub_name %><% if (lesson && lesson.duration_min) { %> · <%= lesson.duration_min %> min<% } %></p></div>
+      <% if (videos.length > 1) { %><div><span style="font-size:12.5px;color:var(--dim);display:block;margin-bottom:6px">Language</span>
+        <div class="langsw"><% videos.forEach(v => { %><a href="/learn/<%= course.slug %>?lesson=<%= lesson.id %>&lang=<%= v.lang_code %>" class="<%= video && v.id === video.id ? 'a' : '' %>" style="text-transform:none" title="<%= v.lang_name %>"><%= v.native_name || v.lang_name %></a><% }) %></div></div>
+      <% } else if (video) { %><span class="badge"><%= video.lang_name %></span><% } %>
+    </div>
+    <% if (lesson) { %>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <% if (prev) { %><a class="btn ghost" href="/learn/<%= course.slug %>?lesson=<%= prev.id %>">← Previous</a><% } %>
+      <form method="post" action="/learn/progress"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="lesson_id" value="<%= lesson.id %>">
+        <% if (done.has(lesson.id)) { %><input type="hidden" name="completed" value="0"><button class="btn ghost">✓ Completed — mark as not done</button>
+        <% } else { %><button class="btn"><%= next ? 'Mark complete & next →' : 'Mark complete' %></button><% } %></form>
+      <% if (next && done.has(lesson.id)) { %><a class="btn" href="/learn/<%= course.slug %>?lesson=<%= next.id %>">Next lesson →</a><% } %>
+    </div><% } %>
+    <% if (course.description) { %><h2 class="h">About this tutorial</h2><div class="prose"><% String(course.description).split(/\n\s*\n/).forEach(p => { %><p><%= p %></p><% }) %></div><% } %>
+  </div>
+  <aside><div class="box" style="padding:18px">
+    <h3 style="font-size:17px;margin-bottom:4px"><%= course.title %></h3>
+    <p style="color:var(--dim);font-size:13px;margin-bottom:10px"><%= [...done].filter(id => lessons.some(l => l.id === id)).length %> of <%= lessons.length %> lessons completed</p>
+    <div class="lessons"><% lessons.forEach((l, i) => { %><a href="/learn/<%= course.slug %>?lesson=<%= l.id %>" class="<%= done.has(l.id) ? 'done' : '' %> <%= lesson && l.id === lesson.id ? 'cur' : '' %>" style="padding:12px 8px"><span style="display:flex;align-items:center;font-size:14px"><span class="ix"><%= done.has(l.id) ? '✓' : i + 1 %></span><%= l.title %></span><small><%= l.duration_min ? l.duration_min + 'm' : '' %></small></a><% }) %></div>
+    <% if (!lessons.length) { %><p style="color:var(--dim);font-size:14px">No lessons published yet.</p><% } %>
+  </div></aside>
+</div>
+<%- include('../partials/foot') %>

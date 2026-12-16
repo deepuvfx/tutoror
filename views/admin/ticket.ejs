@@ -1,0 +1,15 @@
+<%- include('_head') %>
+<div class="ah"><div><h1><%= t.subject %></h1><p>Ticket #<%= t.id %> · <%= t.created_at.slice(0,16) %> · from <%= t.name || '' %> &lt;<%= t.email %>&gt;</p></div><a class="btn ghost" href="/admin/tickets">← All tickets</a></div>
+<div class="cols2" style="grid-template-columns:1.6fr 1fr;align-items:start">
+<div><div class="panel"><p style="white-space:pre-wrap;line-height:1.7"><%= t.message %></p></div>
+<div class="panel"><h2>Reply</h2><p class="help" style="margin:-6px 0 12px">Replies are sent from your own email so the customer can answer you directly.</p>
+<a class="btn" href="mailto:<%= t.email %>?subject=<%= encodeURIComponent('Re: ' + t.subject) %>">Reply by email</a></div>
+<div class="panel"><h2>Status & internal note</h2><form method="post" action="/admin/tickets/<%= t.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<label class="field"><span>Status</span><select class="input" name="status"><% ['open','answered','closed'].forEach(s => { %><option <%= t.status === s ? 'selected' : '' %>><%= s %></option><% }) %></select></label>
+<label class="field"><span>Note (only admins see this)</span><textarea class="input" name="admin_note"><%= t.admin_note || '' %></textarea></label><button class="btn">Save</button></form></div></div>
+<div class="panel"><h2>Customer</h2><% if (u) { %><p><a class="link" href="/admin/customers/<%= u.id %>"><%= u.name || u.email %></a></p>
+<% purchases.forEach(p => { %><div class="vid"><span><%= p.title %></span><span class="badge <%= p.status === 'paid' ? 'ok' : '' %>"><%= p.status === 'created' ? 'unpaid' : p.status %></span></div><% }) %>
+<% if (!purchases.length) { %><p class="help">No purchases.</p><% } %>
+<% } else { %><p class="help">No account found with this email.</p><% } %></div>
+</div>
+<%- include('_foot') %>

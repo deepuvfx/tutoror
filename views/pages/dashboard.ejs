@@ -1,0 +1,12 @@
+<%- include('../partials/head') %>
+<section class="s wrap" style="padding-top:40px"><div class="dash"><%- include('_dashside') %>
+<div class="main"><h3>My Tutorials</h3><p><%= courses.length %> tutorial<%= courses.length === 1 ? '' : 's' %> · lifetime access</p>
+<% if (courses.length) { %><div class="lib"><% courses.forEach(c => { %>
+  <a class="li" href="/learn/<%= c.slug %>"><%- include('../partials/thumb', { c, owned: false }) %><h5><%= c.title %></h5>
+  <div class="row"><span><%= c.cat_name %> › <%= c.sub_name %></span><span class="life">● Lifetime</span></div>
+  <div class="mini"><i style="width:<%= c.pct %>%"></i></div>
+  <div class="row" style="margin-top:6px"><span><%= c.lesson_count ? c.done + ' / ' + c.lesson_count + ' lessons' : 'Lessons coming soon' %></span><span><%= c.langs.map(l => l.code.toUpperCase()).join(' · ') %></span></div></a>
+<% }) %></div>
+<% } else { %><div class="empty"><h3>No tutorials yet</h3><p>Tutorials you buy will appear here with lifetime access.</p><a class="btn" href="/courses">Browse tutorials</a></div><% } %>
+</div></div></section>
+<%- include('../partials/foot') %>

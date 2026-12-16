@@ -1,0 +1,7 @@
+<%- include('_head') %>
+<div class="ah"><div><h1>Support</h1><p>Messages sent from the Support page.</p></div></div>
+<div class="tabsx"><% ['open','answered','closed'].forEach(s => { %><a href="/admin/tickets?status=<%= s %>" class="<%= status === s ? 'a' : '' %>"><%= s[0].toUpperCase() + s.slice(1) %></a><% }) %></div>
+<div class="panel" style="padding:8px 14px;overflow-x:auto"><table class="t"><thead><tr><th>#</th><th>Date</th><th>From</th><th>Subject</th><th></th></tr></thead><tbody>
+<% rows.forEach(t => { %><tr><td><%= t.id %></td><td><%= t.created_at.slice(0,16) %></td><td><%= t.name || '' %><div class="help" style="margin:2px 0 0"><%= t.email %></div></td><td><%= t.subject %></td><td><a class="btn ghost sm" href="/admin/tickets/<%= t.id %>">Open</a></td></tr><% }) %>
+</tbody></table><% if (!rows.length) { %><p class="help" style="padding:14px">No <%= status %> tickets.</p><% } %></div>
+<%- include('_foot') %>
